@@ -1,0 +1,1 @@
+tellraw @s {"text":"[Farmer Tycoon] ","color":"gold","extra":[{"text":"Датапак загружен! Используй /function farmer_tycoon:place_plate","color":"green"}]}
