@@ -1,0 +1,10 @@
+execute unless score @s ft_field_level matches 0.. run scoreboard players set @s ft_field_level 0
+tellraw @s [{"text":"\n[Улучшение территории]\n","color":"green","bold":true},{"text":"Текущий уровень: ","color":"yellow"},{"score":{"name":"@s","objective":"ft_field_level"},"color":"yellow"},{"text":" / 6\n","color":"yellow"},{"text":"Следующая цена: ","color":"gray"}]
+execute if score @s ft_field_level matches 0 run tellraw @s [{"text":"$1000","color":"yellow"}]
+execute if score @s ft_field_level matches 1 run tellraw @s [{"text":"$5000","color":"yellow"}]
+execute if score @s ft_field_level matches 2 run tellraw @s [{"text":"$25000","color":"yellow"}]
+execute if score @s ft_field_level matches 3 run tellraw @s [{"text":"$125000","color":"yellow"}]
+execute if score @s ft_field_level matches 4 run tellraw @s [{"text":"$625000","color":"yellow"}]
+execute if score @s ft_field_level matches 5 run tellraw @s [{"text":"$3125000","color":"yellow"}]
+execute if score @s ft_field_level matches 6.. run tellraw @s [{"text":"Максимальный уровень","color":"red"}]
+tellraw @s [{"text":"После покупки встань на плиту повторно, чтобы пересоздать поле.\n","color":"gray"},{"text":"[Купить следующее улучшение]","color":"green","clickEvent":{"action":"run_command","value":"/function farmer_tycoon:buy_land_upgrade"},"hoverEvent":{"action":"show_text","contents":"Первый уровень $1000, дальше цена x5"}}]
